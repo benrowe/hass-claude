@@ -71,3 +71,7 @@ Log of changes made to this Home Assistant instance.
 ## 2026-10-22
 
 1. Recovered from a factory reset of the primary user's Pixel 8 Pro: the Companion app re-registered as "Pixel 8 Pro", which renamed the legacy notify action to `notify.mobile_app_pixel_8_pro` (breaking 22 automations calling `notify.mobile_app_ben_s_pixel_pro`) and created sensors as `*.pixel_8_pro_*` with most sensors disabled in the app. Fixed by renaming the device in the Companion app back to "Ben's Pixel Pro" (restoring `notify.mobile_app_ben_s_pixel_pro`), enabling the Android Auto and Bluetooth connection sensors in the app, and renaming `binary_sensor.pixel_8_pro_android_auto` → `binary_sensor.ben_s_pixel_pro_android_auto` and `sensor.pixel_8_pro_bluetooth_connection` → `sensor.ben_s_pixel_pro_bluetooth_connection` to match existing consumers (the two Android Auto presence automations and the `binary_sensor.ben_s_pixel_pro_pt_edge` template helper). Verified: test notification delivered to the phone; both renamed sensors report live states; PT EDGE helper evaluates `off` instead of `unavailable`. End-to-end arrival/departure tests remain pending in `VERIFY.md`.
+
+## 2026-12-08
+
+1. Shortened the man cave light-off step in `Mode: Man Cave Off` (`automation.man_cave_toggle_off`): delay 10s → 2s and fade-out transition 5s → 2s, so the lights go off about 4 seconds after the mode turns off instead of about 15. Verified live by cycling `input_boolean.man_cave` on → off: the run finished in 2.5s, and all 6 man cave downlights reported `off` 2.2–3.2s after the mode turned off.
