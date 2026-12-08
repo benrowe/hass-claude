@@ -60,6 +60,7 @@ Motion sensors trigger lights only when:
 - All TTS announcements use `script.announce_speaker` (reusable script)
 - Captures volume + playback state before announcing, restores after
 - Supports optional chime before TTS, and optional `spotify_entity` for Spotify resume
+- Respects `input_boolean.man_cave_do_not_disturb`: while it's on, the script drops `media_player.man_cave_speaker` from its list (and stops if no speakers remain). Any automation that calls TTS on the man cave speaker directly instead of through the script must check that helper itself.
 - **See `GOTCHAS.md`** for why this script calls `media_player.select_source`/`media_player.media_play` on the Spotify entity rather than the Cast entity directly.
 
 ### Scripts
