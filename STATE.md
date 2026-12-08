@@ -10,7 +10,7 @@ Point-in-time inventory of this Home Assistant instance. Not auto-loaded into co
 - **Devices:** ~118
 - **Integrations:** ~38
 - **Areas:** 14
-- **Automations:** 67
+- **Automations:** 68
 
 ## Areas/Rooms
 
@@ -56,10 +56,10 @@ All 16 known Hue group entities have been disabled (registry-level, `disabled_by
 
 ## Automation Categories
 
-### Room (31 automations)
+### Room (32 automations)
 Automations scoped to a single room, named by trigger:
 - **Garage:** Open, Close, Override On/Off (push notifications → `/house-state`), Scanned, Auto disable override when doors close, Left Doors Open Too Long (push notification → `/house-state`), No Motion With Override Enabled (push notification → `/house-state`)
-- **Man Cave:** Open, Scanned, Temperature Check (push notification with AC action buttons → `/house-state`), AC Prompt Response (push notification → `/house-state`), Sim Rig On, Sim Rig Off
+- **Man Cave:** Open, Scanned, Temperature Check (push notification with AC action buttons → `/house-state`), AC Prompt Response (push notification → `/house-state`), Sim Rig On, Sim Rig Off, Do Not Disturb Auto Off (turns `input_boolean.man_cave_do_not_disturb` off when man cave mode turns off or after 1 hour)
 - **Kitchen:** Motion, Light Bar On With No Motion, Light Bar Turned Off
 - **Living Room:** TV On, TV Off
 - **Dining Room:** Coffee Machine On, Coffee machine left on Reminder, Coffee Machine ready, Turn off coffee machine via Notification
@@ -126,7 +126,7 @@ HA internals:
 - `System: Set Theme` - Startup theme configuration
 - `System: IKEA Hub Auto-Restart` - Automatic restart of the IKEA Dirigera hub(s)
 
-> Categorized total: 31+8+9+9+8+2 = 67 live automations.
+> Categorized total: 32+8+9+9+8+2 = 68 live automations.
 
 ## Helpers & Toggles
 
@@ -135,6 +135,7 @@ HA internals:
 - `input_boolean.holiday_lights_active` - Tracks when holiday lights automation is controlling lights
 - `input_boolean.using_garage_override` - Manual garage control
 - `input_boolean.man_cave` - Man cave active state
+- `input_boolean.man_cave_do_not_disturb` - Silences announcements on the man cave speaker (filtered in `script.announce_speaker`; direct-TTS automations check it). Auto-off after 1 hour or when man cave mode turns off
 - `input_boolean.driving_mode` - In-car mode
 - `input_boolean.away_mode` - Away from home
 - `input_boolean.bed_time` - Bedtime mode active
