@@ -74,3 +74,7 @@ Log of changes to this repo's own files/structure (CLAUDE.md, STATE.md, README.m
 
 1. Added `ISSUES.md` entry: the UniFi integration disabled `device_tracker.simrig_pc` on its own (cause unknown), which broke the sim rig driving-mode automations until it was re-enabled.
 2. Documented in `CLAUDE.md` that `script.announce_speaker` honours `input_boolean.man_cave_do_not_disturb`, and that direct-TTS automations must check it themselves. Added an `ISSUES.md` entry: four automations call TTS directly instead of using the script.
+
+## 2026-12-10
+
+1. Added `ISSUES.md` entry: the Sony TV flaps between `unavailable` and `off`, so `Living Room: TV On`/`Off` fire many times a day without the TV really being used, turning on the lightstrip and soundbar.
