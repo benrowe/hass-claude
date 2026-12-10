@@ -61,7 +61,7 @@ Automations scoped to a single room, named by trigger:
 - **Garage:** Open, Close, Override On/Off (push notifications → `/house-state`), Scanned, Auto disable override when doors close, Left Doors Open Too Long (push notification → `/house-state`), No Motion With Override Enabled (push notification → `/house-state`)
 - **Man Cave:** Open, Scanned, Temperature Check (push notification with AC action buttons → `/house-state`), AC Prompt Response (push notification → `/house-state`), Sim Rig On, Sim Rig Off, Do Not Disturb Auto Off (turns `input_boolean.man_cave_do_not_disturb` off when man cave mode turns off or after 1 hour)
 - **Kitchen:** Motion, Light Bar On With No Motion, Light Bar Turned Off
-- **Living Room:** TV On, TV Off
+- **Living Room:** TV On, TV Off, TV CEC Off
 - **Dining Room:** Coffee Machine On, Coffee machine left on Reminder, Coffee Machine ready, Turn off coffee machine via Notification
 - **Front Yard:** Motion Lights
 - **Backyard:** Motion Lights, Motion: Turn on kitchen when man cave is on
@@ -193,4 +193,4 @@ HA internals:
 ## Key Devices
 
 - **Main TV:** `media_player.living_room_tv_2_2` ("Living Room Sony TV", Sony BRAVIA 4K AE2) — used by `Living Room: TV On`/`Off`. State `unavailable` reflects the TV being powered off, not a missing/broken entity.
-- **Soundbar:** `media_player.living_room_sound_bar` ("Living Room Sound Bar Media Player", Bose Soundbar 700 via the Bose integration) — the TV On automation turns it on, resets `select.living_room_sound_bar_cec_settings` to `cec_active` (the Bose app's "Default"/on CEC setting; the other options are unlabelled `option2`–`option7`), and switches its source to `TV`. The soundbar's old Google Cast device ("Living Room", `media_player.living_room`) is disabled (`disabled_by: user`) as no longer in use; don't re-enable it.
+- **Soundbar:** `media_player.living_room_sound_bar` ("Living Room Sound Bar Media Player", Bose Soundbar 700 via the Bose integration) — the TV On automation turns it on, resets `select.living_room_sound_bar_cec_settings` to `cec_active` (the Bose app's "Default"/on CEC setting; the other options are unlabelled `option2`–`option7`), and switches its source to `TV`; `Living Room: TV CEC Off` sets CEC to `cec_inactive` after a real TV power-off. The Sony's Cast entity also shows `off` when an app closes with the TV still on, so a real power-off is recognised by `off` followed by `unavailable` (~6s later). The soundbar's old Google Cast device ("Living Room", `media_player.living_room`) is disabled (`disabled_by: user`) as no longer in use; don't re-enable it.
