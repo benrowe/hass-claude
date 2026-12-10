@@ -193,4 +193,4 @@ HA internals:
 ## Key Devices
 
 - **Main TV:** `media_player.living_room_tv_2_2` ("Living Room Sony TV", Sony BRAVIA 4K AE2) — used by `Living Room: TV On`/`Off`. State `unavailable` reflects the TV being powered off, not a missing/broken entity.
-- **Soundbar:** `media_player.living_room_sound_bar` ("Living Room Sound Bar Media Player", Bose Soundbar 700 via the Bose integration) — the TV On automation turns it on and switches its source to `TV`. The soundbar's old Google Cast device ("Living Room", `media_player.living_room`) is disabled (`disabled_by: user`) as no longer in use; don't re-enable it.
+- **Soundbar:** `media_player.living_room_sound_bar` ("Living Room Sound Bar Media Player", Bose Soundbar 700 via the Bose integration) — the TV On automation turns it on, resets `select.living_room_sound_bar_cec_settings` to `cec_active` (the Bose app's "Default"/on CEC setting; the other options are unlabelled `option2`–`option7`), and switches its source to `TV`. The soundbar's old Google Cast device ("Living Room", `media_player.living_room`) is disabled (`disabled_by: user`) as no longer in use; don't re-enable it.
