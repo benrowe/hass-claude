@@ -190,6 +190,8 @@ HA internals:
 | House | `/house-state` | Primary dashboard — used as `clickAction` in all mobile notifications |
 | Map | `/map` | Person/device location tracking |
 
+House views: Home, Living, Kitchen (`/house-state/kitchen`: area card, kitchen lights, light bar, Meater probe), People, Security, Garage, Man Cave, Utilities.
+
 ## Key Devices
 
 - **Main TV:** `media_player.living_room_tv_2_2` ("Living Room Sony TV", Sony BRAVIA 4K AE2) — used by `Living Room: TV On`/`Off`. State `unavailable` reflects the TV being powered off, not a missing/broken entity.
