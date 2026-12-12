@@ -19,6 +19,8 @@ Running `/verify` with no arguments works through the `Pending` entries below. O
 
 - (2026-12-08, `automation.man_cave_do_not_disturb_auto_off` "Man Cave: Do Not Disturb Auto Off") 1-hour safety timer: Do Not Disturb should turn itself off after being on for 1 hour. Test started at 16:03:46 on 2026-12-08 (`input_boolean.man_cave_do_not_disturb` turned on); the primary user will check it themselves at about 17:04. The man-cave-off trigger is already verified (see `Verified`). **Acceptance criteria:** `input_boolean.man_cave_do_not_disturb` turns `off` at about 17:03:46, and the latest `automation.man_cave_do_not_disturb_auto_off` trace shows it was triggered by `input_boolean.man_cave_do_not_disturb`. Caveat: an HA restart during the hour resets the `for:` timer.
 
+- (2026-12-12, `house-state` dashboard, Kitchen view) The Meater Probe section should be hidden when no cook is running. A cook was in progress (`started`) when the section visibility was added, so the hidden case couldn't be seen. **Acceptance criteria:** with `sensor.meater_probe_cook_state` at `unavailable`, `unknown` or `not_started`, the Kitchen view shows no Meater heading or cards; once a cook is `configured` or later, the section reappears.
+
 ## Verified
 
 - (2026-12-08, `automation.man_cave_do_not_disturb_auto_off` "Man Cave: Do Not Disturb Auto Off") Man-cave-off trigger verified on 2026-12-08: with Do Not Disturb on, turning `input_boolean.man_cave` off turned Do Not Disturb off at once (trace: triggered by `input_boolean.man_cave`, finished in 3 ms). The man cave lights were snapshotted before the test and restored afterwards with `scene.create`/`scene.turn_on`.
