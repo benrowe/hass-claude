@@ -62,7 +62,7 @@ Automations scoped to a single room, named by trigger:
 - **Man Cave:** Open, Scanned, Temperature Check (push notification with AC action buttons → `/house-state`), AC Prompt Response (push notification → `/house-state`), Sim Rig On, Sim Rig Off, Do Not Disturb Auto Off (turns `input_boolean.man_cave_do_not_disturb` off when man cave mode turns off or after 1 hour)
 - **Kitchen:** Motion, Light Bar On With No Motion, Light Bar Turned Off
 - **Living Room:** TV On, TV Off, TV CEC Off
-- **Dining Room:** Coffee Machine On, Coffee machine left on Reminder, Coffee Machine ready, Turn off coffee machine via Notification
+- **Dining Room:** Coffee Machine On, Coffee Machine Off, Coffee machine left on Reminder, Coffee Machine ready, Turn off coffee machine via Notification
 - **Front Yard:** Motion Lights
 - **Backyard:** Motion Lights, Motion: Turn on kitchen when man cave is on
 - **Front Door:** Holiday Lights On, Holiday Lights Off, Holiday Timer Started

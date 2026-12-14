@@ -25,6 +25,8 @@ Running `/verify` with no arguments works through the `Pending` entries below. O
 
 - (2026-12-15, `automation.turn_on_dining_lights_when_coffee_machine_turns_on` "Dining Room: Coffee Machine On") Added a `time` condition `before: 09:00:00`, so the dining light only follows the coffee machine before 9am. The before-9am case is verified (see `CHANGELOG.md`). The after-9am case couldn't be tested because the change was made at 08:02. **Acceptance criteria:** after 09:00, with `light.dining_room_main` off, turn `light.dining_room_coffee_machine` on → the dining light stays `off`, and the automation's latest trace shows it stopped at the time condition.
 
+- (2026-12-15, `automation.dining_room_coffee_machine_off` "Dining Room: Coffee Machine Off") New automation that turns `light.dining_room_main` off when `light.dining_room_coffee_machine` turns off, only if the light is on and it's before 9am. The before-9am case is verified (see `CHANGELOG.md`). The after-9am case couldn't be tested because the automation was created at about 08:06. **Acceptance criteria:** after 09:00, with `light.dining_room_main` on, turn `light.dining_room_coffee_machine` off → the dining light stays `on`, and the automation's latest trace shows it stopped at the time condition.
+
 ## Verified
 
 - (2026-12-08, `automation.man_cave_do_not_disturb_auto_off` "Man Cave: Do Not Disturb Auto Off") Man-cave-off trigger verified on 2026-12-08: with Do Not Disturb on, turning `input_boolean.man_cave` off turned Do Not Disturb off at once (trace: triggered by `input_boolean.man_cave`, finished in 3 ms). The man cave lights were snapshotted before the test and restored afterwards with `scene.create`/`scene.turn_on`.
