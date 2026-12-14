@@ -78,3 +78,7 @@ Log of changes to this repo's own files/structure (CLAUDE.md, STATE.md, README.m
 ## 2026-12-10
 
 1. Added `ISSUES.md` entry: the Sony TV flaps between `unavailable` and `off`, so `Living Room: TV On`/`Off` fire many times a day without the TV really being used, turning on the lightstrip and soundbar.
+
+## 2026-12-15
+
+1. Added a note to the `Living Room: TV Off` entry in `ISSUES.md`: its false runs are harmless and it is being left alone for now. Added a new `ISSUES.md` entry: `Living Room: TV CEC Off` misses power-offs when the TV is on a non-app input, because the Sony's Cast entity stays `off` and `media_player.turned_off` never fires.
