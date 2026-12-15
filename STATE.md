@@ -54,6 +54,14 @@ All 16 known Hue group entities have been disabled (registry-level, `disabled_by
 | Google Calendar | - | Calendar integration |
 | Spotify | - | Music playback control; entity `media_player.spotify_1123932196` |
 
+### Remote Access (since 2026-12-16)
+
+- **Path:** Cloudflare → Cloudflare Tunnel (cloudflared on the k8s cluster) → k8s Service → `192.168.1.99:8123`. Managed in the ops-homelab repo (issue #32).
+- **Trusted proxies:** the k8s nodes `192.168.1.101`–`.103` (set in the HA UI); `ip_ban_enabled` with `login_attempts_threshold: 5`.
+- **URLs:** external is the primary user's `home.` subdomain; internal is `http://192.168.1.99:8123`.
+- **Home Assistant Link (Nabu Casa):** subscription removed, logged out. Remote UI, Google Assistant, cloud STT/TTS and cloud backups no longer work.
+- **Apps:** ESPHome Device Builder, Network UPS Tools, Home Assistant MCP Server (`81f33d0f_ha_mcp`, port 9583), File editor.
+
 ## Automation Categories
 
 ### Room (32 automations)

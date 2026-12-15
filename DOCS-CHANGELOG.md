@@ -86,3 +86,4 @@ Log of changes to this repo's own files/structure (CLAUDE.md, STATE.md, README.m
 ## 2026-12-16
 
 1. Added `ISSUES.md` entries from the Nabu Casa → Cloudflare Tunnel move: the unexplained `172.25.0.0/24` trusted proxy, the `http:` YAML block that no longer takes effect, backups that still target the logged-out cloud location, and the Assist pipeline and Google Assistant setup that still depend on the cloud. Also added three items seen in the logs: the missing "Waves" theme, `dirigera_platform` duplicate IDs, and the NUT app in `error`.
+2. Added a "Remote Access" section to `STATE.md`: the Cloudflare Tunnel path, the trusted proxies, the URLs, Nabu Casa's removal and the installed apps.
