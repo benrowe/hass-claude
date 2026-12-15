@@ -60,6 +60,7 @@ All 16 known Hue group entities have been disabled (registry-level, `disabled_by
 - **Trusted proxies:** the k8s nodes `192.168.1.101`–`.103` (set in the HA UI); `ip_ban_enabled` with `login_attempts_threshold: 5`.
 - **URLs:** external is the primary user's `home.` subdomain; internal is `http://192.168.1.99:8123`.
 - **Home Assistant Link (Nabu Casa):** subscription removed, logged out. Remote UI, Google Assistant, cloud STT/TTS and cloud backups no longer work.
+- **Backups:** daily automatic backups to local + Cloudflare R2 (`home-assistant-backups`), all apps included, encrypted. R2 keeps 7, local keeps 3. A full restore of an R2 backup was tested on 2026-12-16.
 - **Apps:** ESPHome Device Builder, Network UPS Tools, Home Assistant MCP Server (`81f33d0f_ha_mcp`, port 9583), File editor.
 
 ## Automation Categories
